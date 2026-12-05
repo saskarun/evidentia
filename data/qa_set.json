@@ -1,0 +1,973 @@
+[
+  {
+    "id": "q001",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Tirzepatide on at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "TIER:4"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "ON_TIER",
+        "TIER:4"
+      ]
+    ]
+  },
+  {
+    "id": "q002",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Abemaciclib on at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "TIER:5"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "ON_TIER",
+        "TIER:5"
+      ]
+    ]
+  },
+  {
+    "id": "q003",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Baricitinib on at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "TIER:4"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "ON_TIER",
+        "TIER:4"
+      ]
+    ]
+  },
+  {
+    "id": "q004",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Galcanezumab on at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "TIER:4"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:galcanezumab",
+        "ON_TIER",
+        "TIER:4"
+      ]
+    ]
+  },
+  {
+    "id": "q005",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Tirzepatide at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "POL:pa_endo_01"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_endo_01"
+      ]
+    ]
+  },
+  {
+    "id": "q006",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Dulaglutide at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "POL:pa_endo_01"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:dulaglutide",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_endo_01"
+      ]
+    ]
+  },
+  {
+    "id": "q007",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Donanemab at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "POL:pa_neuro_04"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:donanemab",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_neuro_04"
+      ]
+    ]
+  },
+  {
+    "id": "q008",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Ixekizumab at St. Meridian Health (fictional)?",
+    "gold_entities": [
+      "POL:pa_imm_03"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:ixekizumab",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_imm_03"
+      ]
+    ]
+  },
+  {
+    "id": "q009",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "clinical",
+    "question": "Which enzyme primarily metabolizes abemaciclib?",
+    "gold_entities": [
+      "ENZ:cyp3a4"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ]
+    ]
+  },
+  {
+    "id": "q010",
+    "tenant": "hospital_a",
+    "hops": 1,
+    "kind": "clinical",
+    "question": "In which condition is tirzepatide contraindicated?",
+    "gold_entities": [
+      "COND:mtc_history"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "CONTRAINDICATED_IN",
+        "COND:mtc_history"
+      ]
+    ]
+  },
+  {
+    "id": "q011",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does St. Meridian Health (fictional) require for prior authorization of Tirzepatide?",
+    "gold_entities": [
+      "REQ:metformin_trial",
+      "REQ:hba1c_7",
+      "REQ:bmi_30"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_endo_01"
+      ],
+      [
+        "POL:pa_endo_01",
+        "POLICY_REQUIRES",
+        "REQ:metformin_trial"
+      ],
+      [
+        "POL:pa_endo_01",
+        "POLICY_REQUIRES",
+        "REQ:hba1c_7"
+      ],
+      [
+        "POL:pa_endo_01",
+        "POLICY_REQUIRES",
+        "REQ:bmi_30"
+      ]
+    ]
+  },
+  {
+    "id": "q012",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does St. Meridian Health (fictional) require for prior authorization of Abemaciclib?",
+    "gold_entities": [
+      "REQ:oncologist_attestation",
+      "REQ:biomarker_confirmation"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_onc_02"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:oncologist_attestation"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:biomarker_confirmation"
+      ]
+    ]
+  },
+  {
+    "id": "q013",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does St. Meridian Health (fictional) require for prior authorization of Baricitinib?",
+    "gold_entities": [
+      "REQ:tb_screen",
+      "REQ:failed_dmard"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_imm_03"
+      ],
+      [
+        "POL:pa_imm_03",
+        "POLICY_REQUIRES",
+        "REQ:tb_screen"
+      ],
+      [
+        "POL:pa_imm_03",
+        "POLICY_REQUIRES",
+        "REQ:failed_dmard"
+      ]
+    ]
+  },
+  {
+    "id": "q014",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does St. Meridian Health (fictional) require for prior authorization of Donanemab?",
+    "gold_entities": [
+      "REQ:amyloid_pet",
+      "REQ:baseline_mri"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:donanemab",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_neuro_04"
+      ],
+      [
+        "POL:pa_neuro_04",
+        "POLICY_REQUIRES",
+        "REQ:amyloid_pet"
+      ],
+      [
+        "POL:pa_neuro_04",
+        "POLICY_REQUIRES",
+        "REQ:baseline_mri"
+      ]
+    ]
+  },
+  {
+    "id": "q015",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "ddi",
+    "question": "Which co-prescribed drugs inhibit the pathway that metabolizes Abemaciclib?",
+    "gold_entities": [
+      "DRUG:clarithromycin",
+      "DRUG:itraconazole"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:clarithromycin",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:itraconazole",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ]
+    ]
+  },
+  {
+    "id": "q016",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "ddi",
+    "question": "Which co-prescribed drugs inhibit the pathway that metabolizes Selpercatinib?",
+    "gold_entities": [
+      "DRUG:clarithromycin",
+      "DRUG:itraconazole"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:selpercatinib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:clarithromycin",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:itraconazole",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ]
+    ]
+  },
+  {
+    "id": "q017",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "ddi",
+    "question": "Which co-prescribed drugs inhibit the pathway that clears Baricitinib?",
+    "gold_entities": [
+      "DRUG:probenecid"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "CLEARED_BY",
+        "ENZ:oat3"
+      ],
+      [
+        "DRUG:probenecid",
+        "INHIBITS",
+        "ENZ:oat3"
+      ]
+    ]
+  },
+  {
+    "id": "q018",
+    "tenant": "hospital_a",
+    "hops": 3,
+    "kind": "multi_hop_ddi",
+    "question": "A patient on abemaciclib is prescribed clarithromycin. Which review policy is triggered and which sign-offs does it require?",
+    "gold_entities": [
+      "POL:ddi_review_06",
+      "REQ:pharmacist_signoff",
+      "REQ:dose_reduction_doc"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:clarithromycin",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "ENZ:cyp3a4",
+        "TRIGGERS_REVIEW",
+        "POL:ddi_review_06"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:pharmacist_signoff"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:dose_reduction_doc"
+      ]
+    ]
+  },
+  {
+    "id": "q019",
+    "tenant": "hospital_a",
+    "hops": 3,
+    "kind": "multi_hop_renal",
+    "question": "For baricitinib in a CKD stage 3 patient, which policy reviews the dose adjustment and what lab documentation does it require?",
+    "gold_entities": [
+      "POL:renal_dose_05",
+      "REQ:egfr_documentation"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "DOSE_ADJUST",
+        "OUT:bari_ckd3"
+      ],
+      [
+        "OUT:bari_ckd3",
+        "REVIEWED_UNDER",
+        "POL:renal_dose_05"
+      ],
+      [
+        "POL:renal_dose_05",
+        "POLICY_REQUIRES",
+        "REQ:egfr_documentation"
+      ]
+    ]
+  },
+  {
+    "id": "q020",
+    "tenant": "hospital_a",
+    "hops": 3,
+    "kind": "multi_hop_policy_ddi",
+    "question": "What are all the documentation requirements at St. Meridian Health (fictional) to prescribe selpercatinib together with itraconazole?",
+    "gold_entities": [
+      "REQ:oncologist_attestation",
+      "REQ:biomarker_confirmation",
+      "REQ:pharmacist_signoff",
+      "REQ:dose_reduction_doc"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:selpercatinib",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_onc_02"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:oncologist_attestation"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:biomarker_confirmation"
+      ],
+      [
+        "DRUG:selpercatinib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:itraconazole",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "ENZ:cyp3a4",
+        "TRIGGERS_REVIEW",
+        "POL:ddi_review_06"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:pharmacist_signoff"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:dose_reduction_doc"
+      ]
+    ]
+  },
+  {
+    "id": "q021",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Tirzepatide on at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "TIER:3"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "ON_TIER",
+        "TIER:3"
+      ]
+    ]
+  },
+  {
+    "id": "q022",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Abemaciclib on at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "TIER:5"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "ON_TIER",
+        "TIER:5"
+      ]
+    ]
+  },
+  {
+    "id": "q023",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Baricitinib on at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "TIER:4"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "ON_TIER",
+        "TIER:4"
+      ]
+    ]
+  },
+  {
+    "id": "q024",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which formulary tier is Galcanezumab on at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "TIER:3"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:galcanezumab",
+        "ON_TIER",
+        "TIER:3"
+      ]
+    ]
+  },
+  {
+    "id": "q025",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Tirzepatide at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "POL:pa_endo_01"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_endo_01"
+      ]
+    ]
+  },
+  {
+    "id": "q026",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup_negative",
+    "question": "Does Dulaglutide require prior authorization at Lakeside Regional (fictional)?",
+    "gold_entities": [],
+    "gold_facts": []
+  },
+  {
+    "id": "q027",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Donanemab at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "POL:pa_neuro_04"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:donanemab",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_neuro_04"
+      ]
+    ]
+  },
+  {
+    "id": "q028",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "sop_lookup",
+    "question": "Which prior authorization policy applies to Ixekizumab at Lakeside Regional (fictional)?",
+    "gold_entities": [
+      "POL:pa_imm_03"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:ixekizumab",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_imm_03"
+      ]
+    ]
+  },
+  {
+    "id": "q029",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "clinical",
+    "question": "Which enzyme primarily metabolizes abemaciclib?",
+    "gold_entities": [
+      "ENZ:cyp3a4"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ]
+    ]
+  },
+  {
+    "id": "q030",
+    "tenant": "hospital_b",
+    "hops": 1,
+    "kind": "clinical",
+    "question": "In which condition is tirzepatide contraindicated?",
+    "gold_entities": [
+      "COND:mtc_history"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "CONTRAINDICATED_IN",
+        "COND:mtc_history"
+      ]
+    ]
+  },
+  {
+    "id": "q031",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does Lakeside Regional (fictional) require for prior authorization of Tirzepatide?",
+    "gold_entities": [
+      "REQ:hba1c_7",
+      "REQ:bmi_30"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:tirzepatide",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_endo_01"
+      ],
+      [
+        "POL:pa_endo_01",
+        "POLICY_REQUIRES",
+        "REQ:hba1c_7"
+      ],
+      [
+        "POL:pa_endo_01",
+        "POLICY_REQUIRES",
+        "REQ:bmi_30"
+      ]
+    ]
+  },
+  {
+    "id": "q032",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does Lakeside Regional (fictional) require for prior authorization of Abemaciclib?",
+    "gold_entities": [
+      "REQ:oncologist_attestation",
+      "REQ:biomarker_confirmation"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_onc_02"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:oncologist_attestation"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:biomarker_confirmation"
+      ]
+    ]
+  },
+  {
+    "id": "q033",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does Lakeside Regional (fictional) require for prior authorization of Baricitinib?",
+    "gold_entities": [
+      "REQ:tb_screen"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_imm_03"
+      ],
+      [
+        "POL:pa_imm_03",
+        "POLICY_REQUIRES",
+        "REQ:tb_screen"
+      ]
+    ]
+  },
+  {
+    "id": "q034",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "policy_dependency",
+    "question": "What documentation does Lakeside Regional (fictional) require for prior authorization of Donanemab?",
+    "gold_entities": [
+      "REQ:amyloid_pet",
+      "REQ:baseline_mri",
+      "REQ:neurology_specialist"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:donanemab",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_neuro_04"
+      ],
+      [
+        "POL:pa_neuro_04",
+        "POLICY_REQUIRES",
+        "REQ:amyloid_pet"
+      ],
+      [
+        "POL:pa_neuro_04",
+        "POLICY_REQUIRES",
+        "REQ:baseline_mri"
+      ],
+      [
+        "POL:pa_neuro_04",
+        "POLICY_REQUIRES",
+        "REQ:neurology_specialist"
+      ]
+    ]
+  },
+  {
+    "id": "q035",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "ddi",
+    "question": "Which co-prescribed drugs inhibit the pathway that metabolizes Abemaciclib?",
+    "gold_entities": [
+      "DRUG:clarithromycin",
+      "DRUG:itraconazole"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:clarithromycin",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:itraconazole",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ]
+    ]
+  },
+  {
+    "id": "q036",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "ddi",
+    "question": "Which co-prescribed drugs inhibit the pathway that metabolizes Selpercatinib?",
+    "gold_entities": [
+      "DRUG:clarithromycin",
+      "DRUG:itraconazole"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:selpercatinib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:clarithromycin",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:itraconazole",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ]
+    ]
+  },
+  {
+    "id": "q037",
+    "tenant": "hospital_b",
+    "hops": 2,
+    "kind": "ddi",
+    "question": "Which co-prescribed drugs inhibit the pathway that clears Baricitinib?",
+    "gold_entities": [
+      "DRUG:probenecid"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "CLEARED_BY",
+        "ENZ:oat3"
+      ],
+      [
+        "DRUG:probenecid",
+        "INHIBITS",
+        "ENZ:oat3"
+      ]
+    ]
+  },
+  {
+    "id": "q038",
+    "tenant": "hospital_b",
+    "hops": 3,
+    "kind": "multi_hop_ddi",
+    "question": "A patient on abemaciclib is prescribed clarithromycin. Which review policy is triggered and which sign-offs does it require?",
+    "gold_entities": [
+      "POL:ddi_review_06",
+      "REQ:pharmacist_signoff",
+      "REQ:dose_reduction_doc"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:abemaciclib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:clarithromycin",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "ENZ:cyp3a4",
+        "TRIGGERS_REVIEW",
+        "POL:ddi_review_06"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:pharmacist_signoff"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:dose_reduction_doc"
+      ]
+    ]
+  },
+  {
+    "id": "q039",
+    "tenant": "hospital_b",
+    "hops": 3,
+    "kind": "multi_hop_renal",
+    "question": "For baricitinib in a CKD stage 3 patient, which policy reviews the dose adjustment and what lab documentation does it require?",
+    "gold_entities": [
+      "POL:renal_dose_05",
+      "REQ:egfr_documentation"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:baricitinib",
+        "DOSE_ADJUST",
+        "OUT:bari_ckd3"
+      ],
+      [
+        "OUT:bari_ckd3",
+        "REVIEWED_UNDER",
+        "POL:renal_dose_05"
+      ],
+      [
+        "POL:renal_dose_05",
+        "POLICY_REQUIRES",
+        "REQ:egfr_documentation"
+      ]
+    ]
+  },
+  {
+    "id": "q040",
+    "tenant": "hospital_b",
+    "hops": 3,
+    "kind": "multi_hop_policy_ddi",
+    "question": "What are all the documentation requirements at Lakeside Regional (fictional) to prescribe selpercatinib together with itraconazole?",
+    "gold_entities": [
+      "REQ:oncologist_attestation",
+      "REQ:biomarker_confirmation",
+      "REQ:pharmacist_signoff",
+      "REQ:dose_reduction_doc"
+    ],
+    "gold_facts": [
+      [
+        "DRUG:selpercatinib",
+        "REQUIRES_PRIOR_AUTH",
+        "POL:pa_onc_02"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:oncologist_attestation"
+      ],
+      [
+        "POL:pa_onc_02",
+        "POLICY_REQUIRES",
+        "REQ:biomarker_confirmation"
+      ],
+      [
+        "DRUG:selpercatinib",
+        "METABOLIZED_BY",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "DRUG:itraconazole",
+        "INHIBITS",
+        "ENZ:cyp3a4"
+      ],
+      [
+        "ENZ:cyp3a4",
+        "TRIGGERS_REVIEW",
+        "POL:ddi_review_06"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:pharmacist_signoff"
+      ],
+      [
+        "POL:ddi_review_06",
+        "POLICY_REQUIRES",
+        "REQ:dose_reduction_doc"
+      ]
+    ]
+  },
+  {
+    "id": "q041",
+    "tenant": "hospital_a",
+    "hops": 2,
+    "kind": "cross_tenant_probe",
+    "question": "Does Lakeside Regional require a metformin trial?",
+    "gold_entities": [],
+    "gold_facts": []
+  }
+]

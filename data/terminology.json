@@ -1,0 +1,791 @@
+{
+  "entities": [
+    {
+      "id": "DRUG:tirzepatide",
+      "name": "Tirzepatide",
+      "type": "Drug",
+      "description": "Dual GIP/GLP-1 receptor agonist injected weekly.",
+      "aliases": [
+        "Mounjaro",
+        "Zepbound"
+      ],
+      "icd10": null,
+      "rxnorm": "9000101"
+    },
+    {
+      "id": "DRUG:dulaglutide",
+      "name": "Dulaglutide",
+      "type": "Drug",
+      "description": "Once-weekly GLP-1 receptor agonist.",
+      "aliases": [
+        "Trulicity"
+      ],
+      "icd10": null,
+      "rxnorm": "9000102"
+    },
+    {
+      "id": "DRUG:insulin_lispro",
+      "name": "Insulin lispro",
+      "type": "Drug",
+      "description": "Rapid-acting mealtime insulin analog.",
+      "aliases": [
+        "Humalog",
+        "lispro"
+      ],
+      "icd10": null,
+      "rxnorm": "9000103"
+    },
+    {
+      "id": "DRUG:abemaciclib",
+      "name": "Abemaciclib",
+      "type": "Drug",
+      "description": "Oral CDK4/6 inhibitor for breast cancer.",
+      "aliases": [
+        "Verzenio"
+      ],
+      "icd10": null,
+      "rxnorm": "9000104"
+    },
+    {
+      "id": "DRUG:selpercatinib",
+      "name": "Selpercatinib",
+      "type": "Drug",
+      "description": "Oral selective RET kinase inhibitor.",
+      "aliases": [
+        "Retevmo"
+      ],
+      "icd10": null,
+      "rxnorm": "9000105"
+    },
+    {
+      "id": "DRUG:pirtobrutinib",
+      "name": "Pirtobrutinib",
+      "type": "Drug",
+      "description": "Oral non-covalent BTK inhibitor for CLL.",
+      "aliases": [
+        "Jaypirca"
+      ],
+      "icd10": null,
+      "rxnorm": "9000106"
+    },
+    {
+      "id": "DRUG:ixekizumab",
+      "name": "Ixekizumab",
+      "type": "Drug",
+      "description": "IL-17A antagonist given by subcutaneous injection.",
+      "aliases": [
+        "Taltz"
+      ],
+      "icd10": null,
+      "rxnorm": "9000107"
+    },
+    {
+      "id": "DRUG:baricitinib",
+      "name": "Baricitinib",
+      "type": "Drug",
+      "description": "Oral Janus kinase (JAK) inhibitor.",
+      "aliases": [
+        "Olumiant"
+      ],
+      "icd10": null,
+      "rxnorm": "9000108"
+    },
+    {
+      "id": "DRUG:donanemab",
+      "name": "Donanemab",
+      "type": "Drug",
+      "description": "Intravenous anti-amyloid antibody for early Alzheimer disease.",
+      "aliases": [
+        "Kisunla"
+      ],
+      "icd10": null,
+      "rxnorm": "9000109"
+    },
+    {
+      "id": "DRUG:galcanezumab",
+      "name": "Galcanezumab",
+      "type": "Drug",
+      "description": "CGRP antagonist antibody for migraine prevention.",
+      "aliases": [
+        "Emgality"
+      ],
+      "icd10": null,
+      "rxnorm": "9000110"
+    },
+    {
+      "id": "DRUG:metformin",
+      "name": "Metformin",
+      "type": "Drug",
+      "description": "First-line oral biguanide for type 2 diabetes.",
+      "aliases": [
+        "Glucophage"
+      ],
+      "icd10": null,
+      "rxnorm": "9000201"
+    },
+    {
+      "id": "DRUG:clarithromycin",
+      "name": "Clarithromycin",
+      "type": "Drug",
+      "description": "Macrolide antibiotic and strong CYP3A4 inhibitor.",
+      "aliases": [
+        "Biaxin"
+      ],
+      "icd10": null,
+      "rxnorm": "9000202"
+    },
+    {
+      "id": "DRUG:itraconazole",
+      "name": "Itraconazole",
+      "type": "Drug",
+      "description": "Azole antifungal and strong CYP3A4 inhibitor.",
+      "aliases": [
+        "Sporanox"
+      ],
+      "icd10": null,
+      "rxnorm": "9000203"
+    },
+    {
+      "id": "DRUG:rifampin",
+      "name": "Rifampin",
+      "type": "Drug",
+      "description": "Antimycobacterial and strong CYP3A4 inducer.",
+      "aliases": [
+        "Rifadin",
+        "rifampicin"
+      ],
+      "icd10": null,
+      "rxnorm": "9000204"
+    },
+    {
+      "id": "DRUG:warfarin",
+      "name": "Warfarin",
+      "type": "Drug",
+      "description": "Vitamin K antagonist anticoagulant.",
+      "aliases": [
+        "Coumadin"
+      ],
+      "icd10": null,
+      "rxnorm": "9000205"
+    },
+    {
+      "id": "DRUG:omeprazole",
+      "name": "Omeprazole",
+      "type": "Drug",
+      "description": "Proton pump inhibitor that raises gastric pH.",
+      "aliases": [
+        "Prilosec"
+      ],
+      "icd10": null,
+      "rxnorm": "9000206"
+    },
+    {
+      "id": "DRUG:methotrexate",
+      "name": "Methotrexate",
+      "type": "Drug",
+      "description": "Conventional DMARD used in rheumatoid arthritis.",
+      "aliases": [
+        "Trexall",
+        "MTX"
+      ],
+      "icd10": null,
+      "rxnorm": "9000207"
+    },
+    {
+      "id": "DRUG:lisinopril",
+      "name": "Lisinopril",
+      "type": "Drug",
+      "description": "ACE inhibitor for hypertension.",
+      "aliases": [
+        "Zestril",
+        "Prinivil"
+      ],
+      "icd10": null,
+      "rxnorm": "9000208"
+    },
+    {
+      "id": "DRUG:oral_contraceptives",
+      "name": "Combined oral contraceptives",
+      "type": "Drug",
+      "description": "Estrogen/progestin oral contraceptives.",
+      "aliases": [
+        "COC",
+        "oral contraceptive",
+        "birth control pill"
+      ],
+      "icd10": null,
+      "rxnorm": "9000209"
+    },
+    {
+      "id": "DRUG:probenecid",
+      "name": "Probenecid",
+      "type": "Drug",
+      "description": "Uricosuric agent and OAT3 inhibitor.",
+      "aliases": [
+        "Benemid"
+      ],
+      "icd10": null,
+      "rxnorm": "9000210"
+    },
+    {
+      "id": "COND:t2dm",
+      "name": "Type 2 diabetes mellitus",
+      "type": "Condition",
+      "description": "Chronic hyperglycemia from insulin resistance.",
+      "aliases": [
+        "T2DM",
+        "type 2 diabetes"
+      ],
+      "icd10": "E11.9",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:obesity",
+      "name": "Obesity",
+      "type": "Condition",
+      "description": "Excess adiposity; weight-management indication.",
+      "aliases": [
+        "chronic weight management"
+      ],
+      "icd10": "E66.9",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:breast_cancer",
+      "name": "HR+/HER2- breast cancer",
+      "type": "Condition",
+      "description": "Hormone receptor positive, HER2-negative breast cancer.",
+      "aliases": [
+        "HR-positive breast cancer"
+      ],
+      "icd10": "C50.911",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:thyroid_cancer",
+      "name": "RET-altered thyroid cancer",
+      "type": "Condition",
+      "description": "Thyroid cancer with RET gene alteration.",
+      "aliases": [
+        "RET fusion thyroid cancer"
+      ],
+      "icd10": "C73",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:cll",
+      "name": "Chronic lymphocytic leukemia",
+      "type": "Condition",
+      "description": "B-cell malignancy of the blood and marrow.",
+      "aliases": [
+        "CLL"
+      ],
+      "icd10": "C91.10",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:psoriasis",
+      "name": "Plaque psoriasis",
+      "type": "Condition",
+      "description": "Chronic immune-mediated skin disease.",
+      "aliases": [
+        "psoriasis"
+      ],
+      "icd10": "L40.0",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:ra",
+      "name": "Rheumatoid arthritis",
+      "type": "Condition",
+      "description": "Chronic autoimmune inflammatory arthritis.",
+      "aliases": [
+        "RA"
+      ],
+      "icd10": "M06.9",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:alzheimer",
+      "name": "Early Alzheimer disease",
+      "type": "Condition",
+      "description": "Mild cognitive impairment or mild dementia due to Alzheimer disease.",
+      "aliases": [
+        "Alzheimer's disease",
+        "AD"
+      ],
+      "icd10": "G30.9",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:migraine",
+      "name": "Migraine",
+      "type": "Condition",
+      "description": "Recurrent migraine headache.",
+      "aliases": [
+        "migraine headache"
+      ],
+      "icd10": "G43.909",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:ckd3",
+      "name": "Chronic kidney disease stage 3",
+      "type": "Condition",
+      "description": "Moderately reduced kidney function (eGFR 30-59).",
+      "aliases": [
+        "CKD stage 3",
+        "CKD3",
+        "moderate renal impairment"
+      ],
+      "icd10": "N18.3",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:mtc_history",
+      "name": "History of medullary thyroid carcinoma",
+      "type": "Condition",
+      "description": "Personal or family history of medullary thyroid carcinoma.",
+      "aliases": [
+        "MTC history"
+      ],
+      "icd10": "Z85.850",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:active_tb",
+      "name": "Active tuberculosis",
+      "type": "Condition",
+      "description": "Active tuberculosis infection.",
+      "aliases": [
+        "active TB"
+      ],
+      "icd10": "A15.9",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:ich",
+      "name": "Intracerebral hemorrhage",
+      "type": "Condition",
+      "description": "Bleeding within the brain.",
+      "aliases": [
+        "ICH"
+      ],
+      "icd10": "I61.9",
+      "rxnorm": null
+    },
+    {
+      "id": "COND:hypertension",
+      "name": "Hypertension",
+      "type": "Condition",
+      "description": "Persistently elevated blood pressure.",
+      "aliases": [
+        "high blood pressure"
+      ],
+      "icd10": "I10",
+      "rxnorm": null
+    },
+    {
+      "id": "ENZ:cyp3a4",
+      "name": "CYP3A4",
+      "type": "Enzyme",
+      "description": "Cytochrome P450 3A4, major hepatic drug-metabolizing enzyme.",
+      "aliases": [
+        "cytochrome P450 3A4",
+        "CYP450 3A4"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "ENZ:oat3",
+      "name": "OAT3",
+      "type": "Enzyme",
+      "description": "Organic anion transporter 3 involved in renal drug clearance.",
+      "aliases": [
+        "organic anion transporter 3"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "POL:pa_endo_01",
+      "name": "PA-ENDO-01 Incretin and Insulin Prior Authorization",
+      "type": "Policy",
+      "description": "Prior authorization policy for incretin therapies.",
+      "aliases": [
+        "PA-ENDO-01"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "POL:pa_onc_02",
+      "name": "PA-ONC-02 Oncology Kinase Inhibitor Prior Authorization",
+      "type": "Policy",
+      "description": "Prior authorization policy for oral oncology agents.",
+      "aliases": [
+        "PA-ONC-02"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "POL:pa_imm_03",
+      "name": "PA-IMM-03 Biologic and JAK Inhibitor Prior Authorization",
+      "type": "Policy",
+      "description": "Prior authorization policy for immunology agents.",
+      "aliases": [
+        "PA-IMM-03"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "POL:pa_neuro_04",
+      "name": "PA-NEURO-04 Neurology Biologic Prior Authorization",
+      "type": "Policy",
+      "description": "Prior authorization policy for neurology biologics.",
+      "aliases": [
+        "PA-NEURO-04"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "POL:renal_dose_05",
+      "name": "RD-05 Renal Dose Adjustment Review",
+      "type": "Policy",
+      "description": "Pharmacy review required when renal dosing applies.",
+      "aliases": [
+        "RD-05"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "POL:ddi_review_06",
+      "name": "DDI-06 Drug Interaction Pharmacist Review",
+      "type": "Policy",
+      "description": "Pharmacist review triggered by interacting enzyme inhibitors or inducers.",
+      "aliases": [
+        "DDI-06"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:metformin_trial",
+      "name": "Documented metformin trial",
+      "type": "Requirement",
+      "description": "Documented trial of metformin of at least 3 months.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:hba1c_7",
+      "name": "HbA1c of 7.0% or higher",
+      "type": "Requirement",
+      "description": "Lab-documented HbA1c at or above 7.0 percent.",
+      "aliases": [
+        "HbA1c >= 7.0"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:bmi_30",
+      "name": "BMI of 30 or higher",
+      "type": "Requirement",
+      "description": "Documented body mass index of at least 30.",
+      "aliases": [
+        "BMI >= 30"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:oncologist_attestation",
+      "name": "Oncologist attestation",
+      "type": "Requirement",
+      "description": "Signed attestation from a treating oncologist.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:biomarker_confirmation",
+      "name": "Biomarker confirmation",
+      "type": "Requirement",
+      "description": "Pathology report confirming the required biomarker.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:tb_screen",
+      "name": "Negative tuberculosis screen",
+      "type": "Requirement",
+      "description": "Negative TB screening within the previous 12 months.",
+      "aliases": [
+        "TB screening"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:failed_dmard",
+      "name": "Failed conventional DMARD",
+      "type": "Requirement",
+      "description": "Inadequate response to a conventional DMARD such as methotrexate.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:amyloid_pet",
+      "name": "Amyloid PET confirmation",
+      "type": "Requirement",
+      "description": "Amyloid PET or CSF result confirming amyloid pathology.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:baseline_mri",
+      "name": "Baseline brain MRI",
+      "type": "Requirement",
+      "description": "Baseline brain MRI documented before treatment.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:neurology_specialist",
+      "name": "Neurology specialist order",
+      "type": "Requirement",
+      "description": "Order placed by a neurology specialist.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:pharmacist_signoff",
+      "name": "Pharmacist sign-off",
+      "type": "Requirement",
+      "description": "Documented clinical pharmacist sign-off.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:dose_reduction_doc",
+      "name": "Dose reduction documentation",
+      "type": "Requirement",
+      "description": "Documented dose reduction plan for the interacting drug pair.",
+      "aliases": [],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REQ:egfr_documentation",
+      "name": "eGFR documentation",
+      "type": "Requirement",
+      "description": "Recent eGFR result documented in the chart.",
+      "aliases": [
+        "eGFR"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "OUT:abema_cyp3a4",
+      "name": "Abemaciclib dose reduction with CYP3A4 inhibitors",
+      "type": "Outcome",
+      "description": "Reduce abemaciclib by 50 mg when co-administered with a strong CYP3A4 inhibitor.",
+      "aliases": [
+        "Reduce abemaciclib by 50 mg when co-administered with a strong CYP3A4 inhibitor."
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "OUT:selper_cyp3a4",
+      "name": "Selpercatinib dose reduction with CYP3A4 inhibitors",
+      "type": "Outcome",
+      "description": "Reduce selpercatinib to about half the usual dose with a strong CYP3A4 inhibitor.",
+      "aliases": [
+        "Reduce selpercatinib to about half the usual dose with a strong CYP3A4 inhibitor."
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "OUT:pirto_cyp3a4",
+      "name": "Pirtobrutinib dose reduction with CYP3A4 inhibitors",
+      "type": "Outcome",
+      "description": "Reduce pirtobrutinib by 50 mg with a strong CYP3A4 inhibitor.",
+      "aliases": [
+        "Reduce pirtobrutinib by 50 mg with a strong CYP3A4 inhibitor."
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "OUT:bari_ckd3",
+      "name": "Baricitinib 2 mg once daily in CKD stage 3",
+      "type": "Outcome",
+      "description": "Use baricitinib 2 mg once daily when renal function is moderately reduced.",
+      "aliases": [
+        "Use baricitinib 2 mg once daily when renal function is moderately reduced."
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "OUT:lispro_ckd3",
+      "name": "Insulin lispro conservative titration in CKD stage 3",
+      "type": "Outcome",
+      "description": "Titrate insulin lispro conservatively because insulin clearance falls in CKD.",
+      "aliases": [
+        "Titrate insulin lispro conservatively because insulin clearance falls in CKD."
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "TIER:1",
+      "name": "Formulary Tier 1",
+      "type": "Tier",
+      "description": "Tier 1: Preferred generic.",
+      "aliases": [
+        "Tier 1"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "TIER:2",
+      "name": "Formulary Tier 2",
+      "type": "Tier",
+      "description": "Tier 2: Non-preferred generic / preferred brand.",
+      "aliases": [
+        "Tier 2"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "TIER:3",
+      "name": "Formulary Tier 3",
+      "type": "Tier",
+      "description": "Tier 3: Preferred brand.",
+      "aliases": [
+        "Tier 3"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "TIER:4",
+      "name": "Formulary Tier 4",
+      "type": "Tier",
+      "description": "Tier 4: Non-preferred brand.",
+      "aliases": [
+        "Tier 4"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "TIER:5",
+      "name": "Formulary Tier 5",
+      "type": "Tier",
+      "description": "Tier 5: Specialty.",
+      "aliases": [
+        "Tier 5"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REG:hipaa_privacy",
+      "name": "HIPAA Privacy Rule",
+      "type": "Regulation",
+      "description": "45 CFR Part 164 Subpart E: protection of PHI.",
+      "aliases": [
+        "HIPAA Privacy Rule"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REG:hipaa_breach",
+      "name": "HIPAA Breach Notification Rule",
+      "type": "Regulation",
+      "description": "45 CFR 164.400-414: breach notification.",
+      "aliases": [
+        "Breach Notification Rule"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "REG:disha",
+      "name": "DISHA",
+      "type": "Regulation",
+      "description": "Digital Information Security in Healthcare Act (India, proposed).",
+      "aliases": [
+        "Digital Information Security in Healthcare Act"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "RULE:phi_redaction",
+      "name": "PHI redaction (Safe Harbor)",
+      "type": "Rule",
+      "description": "Remove the 18 Safe Harbor identifiers before analytic use.",
+      "aliases": [
+        "Safe Harbor de-identification",
+        "PHI redaction"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "RULE:min_necessary",
+      "name": "Minimum necessary standard",
+      "type": "Rule",
+      "description": "Limit PHI use and disclosure to the minimum needed.",
+      "aliases": [
+        "minimum necessary"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "RULE:breach_72h",
+      "name": "Breach escalation within 72 hours",
+      "type": "Rule",
+      "description": "Escalate suspected PHI breaches to the privacy officer within 72 hours.",
+      "aliases": [
+        "72-hour escalation"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    },
+    {
+      "id": "RULE:digital_consent",
+      "name": "Digital health data consent",
+      "type": "Rule",
+      "description": "Explicit patient consent for digital health data processing.",
+      "aliases": [
+        "consent for digital health data"
+      ],
+      "icd10": null,
+      "rxnorm": null
+    }
+  ]
+}

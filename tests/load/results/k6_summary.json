@@ -1,0 +1,36 @@
+{
+  "tool": "k6",
+  "run_at": "2026-12-05T11:29:44.500Z",
+  "max_vus": 1000,
+  "requests": 8257,
+  "rps": 36.95711859417293,
+  "p50_ms": 17.972411,
+  "p95_ms": 126.30502219999994,
+  "p99_ms": 220.76806111999986,
+  "avg_ms": 34.37938683408033,
+  "cache_hit_p95_ms": 119.48534419999969,
+  "cache_miss_p95_ms": 218.98216159999998,
+  "cache_hits": 8080,
+  "cache_misses": 137,
+  "cache_hit_rate": 0.9833272483874893,
+  "error_rate": 0,
+  "degraded_answers": null,
+  "thresholds": {
+    "latency_cache_hit": {
+      "p(95)<400": "PASS"
+    },
+    "http_req_duration": {
+      "p(95)<2500": "PASS"
+    },
+    "error_rate": {
+      "rate<0.01": "PASS"
+    }
+  },
+  "scale": 1,
+  "stage_seconds": 30,
+  "think_s": [
+    8,
+    16
+  ],
+  "unique_frac": 0.1
+}

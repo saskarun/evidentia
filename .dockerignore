@@ -1,0 +1,8 @@
+node_modules
+.venv
+.local
+data/chroma
+data/kuzu
+.env
+__pycache__
+tests/ui/shots
