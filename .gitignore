@@ -29,3 +29,5 @@ data/*
 tests/load/results/*
 !tests/load/results/k6_summary.json
 !tests/load/results/jmeter_summary.json
+!tests/load/results/k6_report.html
+!tests/load/results/jmeter_html/

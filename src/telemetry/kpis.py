@@ -10,7 +10,7 @@ from src.telemetry import records
 
 EVAL_FILE = "eval_scores.json"
 REDTEAM_FILE = ROOT / "tests" / "red_team" / "results.json"
-LOAD_FILE = ROOT / "tests" / "load" / "results" / "summary.json"
+LOAD_FILE = ROOT / "tests" / "load" / "results" / "k6_summary.json"
 
 
 def _json(p):

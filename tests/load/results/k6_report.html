@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>k6 stress test report</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#667;--card:#f5f6f8;--ok:#127a3d;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e6e8eb;--mut:#9aa;--card:#1d2026;--ok:#4cc38a;--bad:#ff8a80}}
+body{font:15px system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:960px;margin:0 auto;padding:24px 16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.c{background:var(--card);border-radius:10px;padding:12px}
+.c b{display:block;font-size:22px}.c span{color:var(--mut);font-size:13px}table{border-collapse:collapse;width:100%;margin:8px 0 20px}
+td,th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--card)}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+</style></head><body><h1>k6 stress test report</h1>
+<p style="color:var(--mut)">Staged ramp 50 &rarr; 500 &rarr; 1000 VUs, mock LLM, warm cache. Source: <code>k6_summary.json</code>.</p>
+<div class="g"><div class="c"><b>1,000</b><span>Peak VUs</span></div><div class="c"><b>8,257</b><span>Requests</span></div><div class="c"><b>37.0 req/s</b><span>Throughput</span></div><div class="c"><b>18.0 ms</b><span>P50</span></div><div class="c"><b>126.3 ms</b><span>P95</span></div><div class="c"><b>220.8 ms</b><span>P99</span></div><div class="c"><b>119.5 ms</b><span>Cache-hit P95</span></div><div class="c"><b>219.0 ms</b><span>Cache-miss P95</span></div><div class="c"><b>98.3 %</b><span>Cache hit rate</span></div><div class="c"><b>0 %</b><span>Error rate</span></div><div class="c"><b>0</b><span>Breaker-degraded answers</span></div></div>
+<h2>Thresholds</h2><table><tr><th>Metric</th><th>Rule</th><th>Result</th></tr><tr><td>latency_cache_hit</td><td>p(95)&lt;400</td><td class='ok'>PASS</td></tr><tr><td>http_req_duration</td><td>p(95)&lt;2500</td><td class='ok'>PASS</td></tr><tr><td>error_rate</td><td>rate&lt;0.01</td><td class='ok'>PASS</td></tr></table>
+<h2>Run configuration</h2><table><tr><td>run_at</td><td>&quot;2026-12-05T11:29:44.500Z&quot;</td></tr><tr><td>scale</td><td>1</td></tr><tr><td>stage_seconds</td><td>30</td></tr><tr><td>think_s</td><td>[8, 16]</td></tr><tr><td>unique_frac</td><td>0.1</td></tr></table>
+</body></html>

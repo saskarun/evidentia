@@ -18,6 +18,7 @@ export const api = {
   citation: (ref: string) => j(`/api/citation?ref=${encodeURIComponent(ref)}`),
   dag: () => j("/api/dag"),
   kpis: () => j("/api/kpis"),
+  load: () => j("/api/load"),
   sre: () => j("/api/sre"),
   sreReset: () => j("/api/sre/reset", { method: "POST" }),
   incidents: () => j("/api/incidents"),

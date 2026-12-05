@@ -110,6 +110,24 @@ async def tenants():
     return TENANTS
 
 
+# ------------------------------------------------------------------ load-test reports (k6 / JMeter)
+LOAD_DIR = ROOT / "tests" / "load" / "results"
+
+
+@app.get("/api/load")
+async def load_results():
+    def rd(n):
+        f = LOAD_DIR / n
+        return json.loads(f.read_text()) if f.is_file() else None
+    return {"k6": rd("k6_summary.json"), "jmeter": rd("jmeter_summary.json"),
+            "reports": {"k6": "/load-reports/k6_report.html" if (LOAD_DIR / "k6_report.html").is_file() else None,
+                        "jmeter": "/load-reports/jmeter_html/index.html" if (LOAD_DIR / "jmeter_html" / "index.html").is_file() else None}}
+
+
+if LOAD_DIR.is_dir():
+    app.mount("/load-reports", StaticFiles(directory=LOAD_DIR, html=True), name="load-reports")
+
+
 # ------------------------------------------------------------------ graph explorer / DAG / citations
 def _snap(tenant: str):
     c = app.state.snap_cache

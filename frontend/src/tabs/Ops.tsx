@@ -39,20 +39,21 @@ const HP: Record<string, { label: string; min: number; max: number; step: number
 export default function Ops({ tenant }: { tenant: string }) {
   const kp = usePoll(() => api.kpis(), 5000, [tenant]), sre = usePoll(() => api.sre(), 4000), tr = usePoll(() => api.traces(), 6000), inc = usePoll(() => api.incidents(), 6000), rca = usePoll(() => api.rca(), 8000);
   const [traceId, setTraceId] = useState<string | null>(null), [rcaId, setRcaId] = useState<string | null>(null), [kpiOpen, setKpiOpen] = useState<any>(null);
-  const toast = useToast(), [view, setView] = useState<"quality" | "sre" | "incidents" | "tuning" | "traces">("quality"), [rcaBusy, setRcaBusy] = useState<string | null>(null), [simBusy, setSimBusy] = useState<string | null>(null);
+  const toast = useToast(), [view, setView] = useState<"quality" | "sre" | "incidents" | "tuning" | "load" | "traces">("quality"), [rcaBusy, setRcaBusy] = useState<string | null>(null), [simBusy, setSimBusy] = useState<string | null>(null);
   const runRca = (id?: string) => { setRcaBusy(id ?? "latest"); api.rcaRun(id).then((r) => { toast(`RCA report ready for ${r.incident}`); rca.reload(); if (r.report_id) setRcaId(r.report_id); }).catch((e) => toast(String(e.message).slice(0, 80))).finally(() => setRcaBusy(null)); };
   const k = kp.data?.kpis as any[] | undefined, s = sre.data, roll = kp.data?.rolling;
 
-  const VIEWS = [{ id: "quality", label: "Quality" }, { id: "sre", label: "SRE" }, { id: "incidents", label: "Incidents & RCA" }, { id: "tuning", label: "Tuning" }, { id: "traces", label: "Traces" }] as const;
+  const VIEWS = [{ id: "quality", label: "Quality" }, { id: "sre", label: "SRE" }, { id: "incidents", label: "Incidents & RCA" }, { id: "tuning", label: "Tuning" }, { id: "load", label: "Load tests" }, { id: "traces", label: "Traces" }] as const;
   const BLURB: Record<string, string> = {
     quality: "The six case-study KPIs, token savings and live traffic. Click a KPI card to see the numbers behind it.",
     sre: "Health of the reliability agent: breaker, hop cap and fallback state, the thresholds it watches, and fault injection to test it.",
     incidents: "What the SRE agent flagged and the root-cause reports. Click Run RCA on any incident, or a report to read it.",
     tuning: "The six case-study hyperparameters. Drag a slider; changes apply to new questions immediately.",
+    load: "Results of the k6 stress test and JMeter sustained/endurance runs, with links to the full HTML reports.",
     traces: "End-to-end OpenTelemetry traces. Click a row to open its timing waterfall.",
   };
   return (
-    <Screen title="Ops" subtitle={{ quality: "KPIs and cost", sre: "Reliability agent", incidents: "Incidents and root cause", tuning: "Hyperparameters", traces: "OpenTelemetry traces" }[view]}
+    <Screen title="Ops" subtitle={{ quality: "KPIs and cost", sre: "Reliability agent", incidents: "Incidents and root cause", tuning: "Hyperparameters", load: "k6 and JMeter", traces: "OpenTelemetry traces" }[view]}
       header={<Segmented label="Ops section" value={view} onChange={setView} options={VIEWS.map((v) => ({ id: v.id, label: v.label }))} />}
       actions={<button className="btn ghost" aria-label="Refresh" onClick={() => { kp.reload(); sre.reload(); tr.reload(); inc.reload(); rca.reload(); }}><RefreshCw size={15} />Refresh</button>}>
       <div className="guide" role="note"><Info size={16} /><div><span><MousePointerClick size={13} /> {BLURB[view]}</span></div></div>
@@ -129,6 +130,7 @@ export default function Ops({ tenant }: { tenant: string }) {
       </>)}
 
       {view === "tuning" && <HyperParams />}
+      {view === "load" && <LoadTests />}
 
       {view === "traces" && (<>
       <Section header="Recent traces · click a row for the waterfall" footer="Browser and API spans share one trace id (W3C traceparent).">
@@ -147,6 +149,34 @@ export default function Ops({ tenant }: { tenant: string }) {
       </Sheet>
     </Screen>
   );
+}
+
+function LoadTests() {
+  const ld = usePoll(() => api.load(), 0);
+  if (!ld.data) return ld.err ? <div className="center">{ld.err}</div> : <Spinner />;
+  const { k6, jmeter, reports } = ld.data, g = jmeter?.groups ?? {};
+  const open = (u?: string | null) => u && <a className="btn ghost sm" href={u} target="_blank" rel="noreferrer">Open full report</a>;
+  return (<>
+    <Section header="k6 staged stress test · 50 → 500 → 1000 VUs" footer="Mock LLM and warm cache, so it measures the platform and not the model provider. Method and caveats are in docs/performance_report.md.">
+      {k6 ? (<>
+        <Row title="Peak virtual users" value={fmt(k6.max_vus)} />
+        <Row title="Requests · throughput" value={`${fmt(k6.requests)} · ${fmt(k6.rps, 1)} req/s`} />
+        <Row title="P95 latency (target < 2500 ms)" value={`${fmt(k6.p95_ms)} ms`} />
+        <Row title="P95 on cache hits (target < 400 ms)" value={`${fmt(k6.cache_hit_p95_ms)} ms`} />
+        <Row title="Cache hit rate" value={`${fmt((k6.cache_hit_rate ?? 0) * 100, 1)}%`} />
+        <Row title="Error rate (target < 1%)" value={`${fmt((k6.error_rate ?? 0) * 100, 2)}%`} />
+        <Row title="Thresholds" value={Object.values(k6.thresholds ?? {}).flatMap((t: any) => Object.values(t)).every((v) => v === "PASS") ? "All pass" : "Failing"} />
+        {reports?.k6 && <div className="row"><div className="grow" />{open(reports.k6)}</div>}
+      </>) : <Row title="No k6 results yet" sub="Run scripts/start_load_mode.sh, then k6 run tests/load/k6_stress_test.js." />}
+    </Section>
+    <Section header="JMeter · sustained and endurance" footer="Drift compares the last third of each run with the first third; memory is the API process total sampled every 5 s.">
+      {Object.keys(g).length ? (<>
+        {Object.entries(g).map(([name, x]: [string, any]) => <Row key={name} title={name.replace("POST /api/ask ", "")} sub={`${fmt(x.samples)} samples · ${fmt(x.duration_s)} s · ${fmt(x.throughput_rps, 1)} req/s · ${fmt(x.error_rate * 100, 2)}% errors · drift ${fmt(x.drift_pct, 1)}%`} value={`P95 ${fmt(x.p95_ms)} ms`} />)}
+        {jmeter.api_rss_mb && <Row title="API memory start → end" value={`${fmt(jmeter.api_rss_mb.start)} → ${fmt(jmeter.api_rss_mb.end)} MB`} />}
+        {reports?.jmeter && <div className="row"><div className="grow" />{open(reports.jmeter)}</div>}
+      </>) : <Row title="No JMeter results yet" sub="Run tests/load/run_jmeter.sh against the load-mode API." />}
+    </Section>
+  </>);
 }
 
 function TokenSavings({ k5 }: { k5?: any }) {
